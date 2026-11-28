@@ -1,16 +1,16 @@
 # 2. Requirements Engineering
-> **Phụ trách:** TV1 *(3 điểm — Độ dài dự kiến: 1–2 trang)*
+> **Owner:** TV1 *(3 points — Expected length: 1–2 pages)*
 
 ## 2.1 Stakeholders
-| Stakeholder | Vai trò (Role) |
+| Stakeholder | Role |
 | :--- | :--- |
-| User | Tạo và quản lý các sự kiện, nhận thông báo nhắc nhở. |
-| Admin | Quản lý tài khoản người dùng và dữ liệu hệ thống *(tùy chọn)*. |
-| Notification Service | Dịch vụ kích hoạt và gửi thông báo nhắc nhở đúng hạn. |
-| Project Team | Nhóm thiết kế và phát triển hệ thống SERS. |
-| Instructor | Giảng viên đánh giá quy trình công nghệ phần mềm và tài liệu. |
+| **User** | Creates and manages events, and receives reminders. |
+| **Admin** | Manages user accounts and system data *(optional)*. |
+| **Notification Service** | Triggers and delivers reminders before events occur. |
+| **Project Team** | Designers and developers of SERS. |
+| **Instructor** | Evaluates the software engineering process and documentation. |
 
-## 2.2 Functional Requirements (Tối thiểu 6 FRs)
+## 2.2 Functional Requirements (At least 6 FRs)
 - **FR1:** ...
 - **FR2:** ...
 - **FR3:** ...
@@ -18,13 +18,13 @@
 - **FR5:** ...
 - **FR6:** ...
 
-## 2.3 Non-Functional Requirements (Tối thiểu 3 NFRs)
+## 2.3 Non-Functional Requirements (At least 3 NFRs)
 - **NFR1 (Performance / Timeliness):** ...
 - **NFR2 (Usability):** ...
 - **NFR3 (Reliability / Security):** ...
 
-## 2.4 User Stories & Acceptance Criteria (Tối thiểu 5 Stories)
-> Định dạng: *As a [type of user], I want [goal] so that [benefit].*
+## 2.4 User Stories & Acceptance Criteria (At least 5 Stories)
+> Format: *As a [type of user], I want [goal] so that [benefit].*
 
 1. **US1:** As a ..., I want ... so that ...
    - **Acceptance Criteria:**
@@ -34,15 +34,15 @@
 4. **US4:** ...
 5. **US5:** ...
 
-## 2.5 Bảng ưu tiên MoSCoW
-| Mức ưu tiên | Yêu cầu / Chức năng |
+## 2.5 MoSCoW Prioritization
+| Priority | Requirements / Features |
 | :--- | :--- |
 | **Must have** | ... |
 | **Should have** | ... |
 | **Could have** | ... |
 | **Won't have** | ... |
 
-## 2.6 Requirement Traceability Matrix *(Tùy chọn)*
-| FR ID | User Story | UML Diagram liên quan |
+## 2.6 Requirement Traceability Matrix *(Optional)*
+| FR ID | User Story | Related UML Diagram |
 | :--- | :--- | :--- |
 | FR1 | US1 | Sequence Diagram, Class Diagram |

@@ -1,24 +1,24 @@
 # 3. Process Model & Planning
-> **Phụ trách:** Leader – Huỳnh Tấn Tiến (`2413468`) *(2 điểm — Độ dài dự kiến: 1–2 trang)*
+> **Owner:** Leader – Huỳnh Tấn Tiến (`2413468`) *(2 points — Expected length: 1–2 pages)*
 
-## 3.1 Lựa chọn mô hình phát triển
-- **Mô hình được chọn:** *(Chọn 1: Scrum / Waterfall / Incremental)*
-- **Lý do phù hợp với nhóm (5 thành viên) và dự án SERS:**
-  - ...
+## 3.1 Selected Process Model
+- **Chosen Model:** **Scrum**
+- **Justification:**
+  - Aligns directly with the project's emphasis on Agile methods, User Stories, and MoSCoW prioritization.
+  - Fits a 5-member student team working over a 2-week timeline (2 short 1-week sprints: Sprint 1 for Requirements, Modeling & Architecture; Sprint 2 for Implementation, Code Inspection, Testing & Reflection).
+  - Provides clear artifacts (Product Backlog, Sprint Backlog, Planning Poker estimation, and Burndown Chart) to track progress transparently.
 
-## 3.2 Kế hoạch triển khai chi tiết
-*(Giữ phần tương ứng với mô hình đã chọn, xóa các phần còn lại)*
+## 3.2 Product Backlog & Planning Poker (0–21 Scale)
+| ID | Backlog Item / User Story | Priority (MoSCoW) | Story Points (0–21) | Target Sprint | Owner |
+| :--- | :--- | :---: | :---: | :---: | :--- |
+| PB1 | ... | Must | ... | Sprint 1 | ... |
 
-### Nếu chọn Scrum:
-- **Product Backlog & Sprint Backlog** (kèm ước lượng effort theo **Planning Poker: 0–21**):
-  | ID | Hạng mục (Backlog Item) | Story Points (0–21) | Sprint | Phụ trách |
-  | :--- | :--- | :---: | :---: | :--- |
-  | PB1 | ... | ... | Sprint 1 | ... |
-- **Burndown Chart** *(giả lập tiến độ theo ngày/tuần)*: chèn ảnh vào `../diagrams/`.
+## 3.3 Sprint Backlog
+### Sprint 1 (Nov 28 – Dec 05, 2026): Requirements, Modeling & Architecture
+- ...
 
-### Nếu chọn Waterfall:
-- **Timeline các pha:** Requirements → Design → Implementation → Testing → Maintenance.
-- **Deliverables của từng pha:** ...
+### Sprint 2 (Dec 06 – Dec 12, 2026): Implementation, QA, Reflection & Final Report
+- ...
 
-### Nếu chọn Incremental:
-- **3 Increments** (vd: Increment 1 – Event Creation, Increment 2 – Reminder Scheduling, Increment 3 – Sharing), cách kiểm thử từng increment và **Incremental Roadmap**.
+## 3.4 Simulated Burndown Chart
+*(Insert exported chart image from `../diagrams/burndown-chart.png` showing remaining Story Points across the 14-day timeline.)*

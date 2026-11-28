@@ -1,25 +1,25 @@
 # 4. System Modeling
-> **Phụ trách:** TV2 *(4 điểm — 2–3 sơ đồ UML kèm chú thích ngắn)*
+> **Owner:** TV2 *(4 points — 2–3 UML diagrams with short captions)*
 
-> Lưu ý: Thống nhất tên lớp/hàm với **TV1** (Requirements), **TV3** (Architecture) và **TV4** (Code). Có thể vẽ bằng Mermaid/PlantUML/Draw.io và xuất ảnh vào thư mục `../diagrams/`.
+> Note: Keep class, attribute, and method names consistent with **TV1** (Requirements), **TV3** (Architecture), and **TV4** (Code). Export high-resolution images to `../diagrams/`.
 
-## 4.1 Sequence Diagram (Ví dụ: User tạo sự kiện mới)
+## 4.1 Sequence Diagram (e.g., User Creates a New Event)
 ```mermaid
 sequenceDiagram
     actor User
     participant UI as EventUI
     participant Ctrl as EventController
     participant Repo as EventRepository
-    User->>UI: Nhập thông tin sự kiện & nhấn Save
+    User->>UI: Enter event details & click Save
     UI->>Ctrl: createEvent(title, date, time, location)
     Ctrl->>Repo: save(event)
     Repo-->>Ctrl: success
-    Ctrl-->>UI: Hiển thị thông báo tạo thành công
+    Ctrl-->>UI: Display confirmation message
 ```
-*Chú thích: ...*
+*Caption: ...*
 
-## 4.2 State Diagram (Vòng đời sự kiện)
-> Theo đề bài: `Created → Scheduled → Notified → Completed / Cancelled`
+## 4.2 State Diagram (Event Lifecycle)
+> Lifecycle: `Created → Scheduled → Notified → Completed / Cancelled`
 
 ```mermaid
 stateDiagram-v2
@@ -32,9 +32,9 @@ stateDiagram-v2
     Completed --> [*]
     Cancelled --> [*]
 ```
-*Chú thích: ...*
+*Caption: ...*
 
-## 4.3 Class Diagram (Các thực thể chính & phương thức)
+## 4.3 Class Diagram (Main Entities & Methods)
 ```mermaid
 classDiagram
     class User {
@@ -59,4 +59,4 @@ classDiagram
     User "1" --> "*" Event : owns
     Event "1" --> "0..*" Reminder : has
 ```
-*Chú thích: ...*
+*Caption: ...*

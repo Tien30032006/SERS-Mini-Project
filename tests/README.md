@@ -1,2 +1,2 @@
 # Tests
-Thư mục chứa script kiểm thử hoặc minh chứng chạy test (nếu có) do **TV4** phụ trách.
+Store unit/integration test scripts or test execution evidence here (owned by **TV4**).

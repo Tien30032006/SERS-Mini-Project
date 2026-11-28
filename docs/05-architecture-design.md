@@ -1,8 +1,8 @@
 # 5. Architecture Design
-> **Phụ trách:** TV3 *(3 điểm — Độ dài dự kiến: 1 trang)*
+> **Owner:** TV3 *(3 points — Expected length: 1 page)*
 
-## 5.1 Mẫu kiến trúc được chọn
-- **Architectural Pattern:** *(Chọn 1: Layered Architecture / MVC / Client-Server)*
+## 5.1 Selected Architectural Pattern
+- **Architectural Pattern:** *(Select one: Layered Architecture / MVC / Client-Server)*
 
 ## 5.2 High-Level Architecture / Component Diagram
 ```mermaid
@@ -11,17 +11,17 @@ flowchart LR
     BLL --> DAL["Data Access Layer (Mock / Repository)"]
     BLL --> NOTIF["Notification Service"]
 ```
-*(Khuyến khích xuất ảnh sơ đồ rõ nét vào `../diagrams/`)*
+*(Export a clean diagram image to `../diagrams/architecture-diagram.png`)*
 
-## 5.3 Giải thích kiến trúc
-- **Vai trò từng tầng / thành phần:**
+## 5.3 Architecture Explanation
+- **Role of each layer/component:**
   - ...
-- **Luồng dữ liệu (Data Flow):**
+- **Data flow between components:**
   - ...
-- **Lý do kiến trúc này phù hợp với SERS:**
+- **Why this architecture fits SERS:**
   - ...
 
-## 5.4 Đề xuất Technology Stack *(Tùy chọn)*
-- Frontend: ...
-- Backend: ...
-- Database / Storage: ...
+## 5.4 Suggested Technology Stack *(Optional)*
+- **Frontend:** ...
+- **Backend:** ...
+- **Database / Storage:** ...

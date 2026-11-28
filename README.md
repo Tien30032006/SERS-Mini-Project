@@ -1,39 +1,38 @@
 # Smart Event Reminder System (SERS)
-**Mini Software Engineering Project** — Deadline: **12/12/2026**
+**Mini Software Engineering Project** — Deadline: **December 12, 2026**
 
-## Thành viên nhóm
-| STT | MSSV | Họ và tên | Vai trò |
-| :---: | :--- | :--- | :--- |
-| 1 | 2413468 | Huỳnh Tấn Tiến | **Leader** |
-| 2 | 2412900 | Nguyễn Anh Quân | *Chờ chọn (TV1–TV4)* |
-| 3 | 2413477 | Lương Hoàng Vĩnh Tiến | *Chờ chọn (TV1–TV4)* |
-| 4 | 2412278 | Trần Trung Nghĩa | *Chờ chọn (TV1–TV4)* |
-| 5 | 2410078 | Huỳnh Hoàng Anh | *Chờ chọn (TV1–TV4)* |
+## Team Members
+| No. | Student ID | Full Name | GitHub | Role |
+| :---: | :--- | :--- | :--- | :--- |
+| 1 | 2413468 | Huỳnh Tấn Tiến | `@Tien30032006` | **Leader** |
+| 2 | 2412900 | Nguyễn Anh Quân | `@QuanNguyenCS` | *TBD (TV1–TV4)* |
+| 3 | 2413477 | Lương Hoàng Vĩnh Tiến | `@Vinh-Tien-hcmut` | *TBD (TV1–TV4)* |
+| 4 | 2412278 | Trần Trung Nghĩa | `@NghiaTran-Billy` | *TBD (TV1–TV4)* |
+| 5 | 2410078 | Huỳnh Hoàng Anh | `@hoanganh1105` | *TBD (TV1–TV4)* |
 
-## Cấu trúc Repo
+## Repository Structure
 ```text
-MR/
-├── README.md                              # Tổng quan dự án & hướng dẫn làm việc
-├── Phan_Cong_Cong_Viec_SERS.docx          # File phân công chi tiết cho nhóm chọn TV1–TV4
+SERS-Mini-Project/
+├── README.md                              # Project overview & collaboration workflow
 ├── .gitignore
-├── docs/                                  # Nội dung báo cáo tách theo từng mục (tránh conflict)
+├── docs/                                  # Report sections split by role to avoid conflicts
 │   ├── 01-system-description.md           # Leader
-│   ├── 02-requirements-engineering.md     # TV1 (3 điểm)
-│   ├── 03-process-model-planning.md       # Leader (2 điểm)
-│   ├── 04-system-modeling.md              # TV2 (4 điểm)
-│   ├── 05-architecture-design.md          # TV3 (3 điểm)
-│   ├── 06-implementation-code-quality.md  # TV4 (3 điểm)
-│   ├── 07-testing-qa.md                   # TV4 (3 điểm)
-│   └── 08-reflection-retrospective.md     # TV3 tổng hợp + cả nhóm (2 điểm)
-├── diagrams/                              # Chứa file ảnh/source sơ đồ (.png, .svg, .drawio, .puml)
-├── src/                                   # Code mẫu (~100–150 dòng) & bản refactor (TV4)
-├── tests/                                 # Script/minh chứng kiểm thử (TV4)
-└── report/                                # File báo cáo tổng hợp cuối cùng (PDF 8–10 trang)
+│   ├── 02-requirements-engineering.md     # TV1 (3 pts)
+│   ├── 03-process-model-planning.md       # Leader (2 pts)
+│   ├── 04-system-modeling.md              # TV2 (4 pts)
+│   ├── 05-architecture-design.md          # TV3 (3 pts)
+│   ├── 06-implementation-code-quality.md  # TV4 (3 pts)
+│   ├── 07-testing-qa.md                   # TV4 (3 pts)
+│   └── 08-reflection-retrospective.md     # TV3 + All Members (2 pts)
+├── diagrams/                              # Diagram sources and exported images (.png, .svg, .drawio, .puml)
+├── src/                                   # Sample implementation (~100–150 lines) & refactored code (TV4)
+├── tests/                                 # Test scripts / test evidence (TV4)
+└── report/                                # Final compiled PDF report (8–10 pages)
 ```
 
-## Quy trình làm việc gợi ý
-1. Mỗi thành viên tạo branch riêng (ví dụ: `feat/tv1-requirements`, `feat/tv2-uml`, ...) hoặc chỉnh trực tiếp trên file được phân công trong `docs/`.
-2. Thống nhất **tên thực thể / class / hàm** giữa `TV1` (Requirements) ↔ `TV2` (UML) ↔ `TV3` (Architecture) ↔ `TV4` (Code & Test).
-3. Cả nhóm review chéo code của `TV4` để hoàn thành phần **Code Inspection** trong `docs/06-implementation-code-quality.md`.
-4. Họp nhanh cuối dự án theo khung **Start / Stop / Continue** để `TV3` tổng hợp vào `docs/08-reflection-retrospective.md`.
-5. `Leader` tổng hợp toàn bộ vào `report/` và xuất **1 file PDF duy nhất (8–10 trang)** trước **12/12/2026**.
+## Collaboration Workflow
+1. Each member works on their assigned section/branch (e.g., `feat/tv1-requirements`, `feat/tv2-uml`) or directly on their dedicated file under `docs/`.
+2. Keep entity, class, and method names consistent across `TV1` (Requirements) ↔ `TV2` (UML) ↔ `TV3` (Architecture) ↔ `TV4` (Code & Testing).
+3. All members peer-review `TV4`'s sample code via Pull Request comments to document **Code Inspection** in `docs/06-implementation-code-quality.md`.
+4. Hold a brief **Start / Stop / Continue** retrospective meeting at the end of the project for `TV3` to compile into `docs/08-reflection-retrospective.md`.
+5. `Leader` compiles all sections into `report/SERS_Final_Report.pdf` (8–10 pages) before **December 12, 2026**.
