@@ -14,10 +14,12 @@ desktop.ini
 *.tmp
 *.bak
 
-# Python / Node (nếu chạy code mẫu hoặc test)
+# Python / Node / Coverage
 __pycache__/
 *.py[cod]
 .venv/
 venv/
 node_modules/
 .pytest_cache/
+.coverage
+htmlcov/

@@ -1,19 +1,21 @@
 # 8. Reflection & Retrospective
-> **Compiler:** TV3 *(2 points — Expected length: ~1 page, with input from all 5 members)*
+> **Compiler:** TV3 – Nguyễn Anh Quân (`2412900`) *(2 points — Expected length: ~1 page, with input from all 5 members)*
 
-## 8.1 Start / Stop / Continue Summary
-| Category | Team Reflection |
+## 8.1 Sprint Retrospective Summary (Start / Stop / Continue)
+At the end of our final Scrum sprint, the team held a short Sprint Retrospective meeting where every member shared honest feedback about our teamwork, workflow, and deliverables for the Smart Event Reminder System (SERS).
+
+| Category | Team Reflection (Scrum Process) |
 | :--- | :--- |
-| **Start** | *(What should the team start doing next time? e.g., hold short weekly syncs to track progress)* |
-| **Stop** | *(What should the team stop doing? e.g., making last-minute edits or skipping peer reviews)* |
-| **Continue** | *(What practices worked well? e.g., keeping shared UML diagrams and consistent naming in the repo)* |
+| **Start** | • Start holding short 10-minute stand-up check-ins twice a week to spot blockers early.<br>• Start using a simple **Definition of Done (DoD)** checklist for every Sprint Backlog item (verifying consistent names across User Stories, UML diagrams, architecture, code, and tests) before marking it complete.<br>• Start updating our **Burndown Chart** right after finishing each task instead of waiting until the end of the sprint. |
+| **Stop** | • Stop rushing story point estimates during **Planning Poker**; tasks like UML modeling and code refactoring took more effort than initially estimated.<br>• Stop working in isolation until the final days of a sprint, which caused extra rework when syncing sections between Google Drive and GitHub.<br>• Stop delaying peer reviews on draft diagrams and code samples. |
+| **Continue** | • Continue using **MoSCoW prioritization** in the Product Backlog to control scope and finish Must-have features (`FR1–FR7`) before optional ones (`FR9–FR10`).<br>• Continue using a shared repository and one naming standard (`EventService`, `ReminderScheduler`, `EventRepository`) to keep all report sections consistent.<br>• Continue conducting peer code inspections and automated unit testing to catch edge cases and code smells early. |
 
-## 8.2 Overall Team Learning
-*(Write one short paragraph explaining what the team learned about teamwork and software engineering: effort estimation, scope management, diagram consistency, code inspection, etc.)*
+## 8.2 Overall Lessons Learned
+Building SERS with Scrum showed our team that effective software engineering relies just as much on clear process and communication as on technical design. Breaking work into a Product Backlog and two Sprint Backlogs with Planning Poker taught us that effort estimation is challenging at first, particularly for tightly coupled deliverables such as UML diagrams, sample code, and QA test suites. Using MoSCoW prioritization helped us manage scope and stay focused on core event and reminder functionality rather than out-of-scope additions like recurring events or third-party calendar sync. Most importantly, we saw the value of traceability and early peer reviews: linking requirements to the layered architecture, code sample, and `pytest` suite kept class and method signatures consistent and helped us catch missing input checks and code smells far faster than working alone.
 
-## 8.3 Personal Reflections *(Optional — 2–3 sentences per member)*
-- **Huỳnh Tấn Tiến (`2413468` – Leader):** ...
-- **Nguyễn Anh Quân (`2412900`):** ...
-- **Lương Hoàng Vĩnh Tiến (`2413477`):** ...
-- **Trần Trung Nghĩa (`2412278`):** ...
-- **Huỳnh Hoàng Anh (`2410078`):** ...
+## 8.3 Personal Reflections
+- **Huỳnh Tấn Tiến (`2413468` – Leader: System Description, Scrum Planning & Integration):** Coordinating five members across two short sprints taught me how vital clear task boundaries, consistent naming conventions, and early cross-checks between GitHub and Google Drive are for keeping a multi-author engineering report cohesive.
+- **Trần Trung Nghĩa (`2412278` – TV1: Requirements Engineering):** Defining the stakeholders, requirements, user stories, and traceability matrix showed me how much clear acceptance criteria guide the whole team. Refining early drafts during sprint check-ins taught me how to write specific, testable requirements.
+- **Lương Hoàng Vĩnh Tiến (`2413477` – TV2: System Modeling / UML Diagrams):** Modeling the Sequence, State Machine, and Class diagrams and aligning every method signature with the requirements and Python code taught me how iterative diagram reviews prevent design drift.
+- **Nguyễn Anh Quân (`2412900` – TV3: Architecture Design & Retrospective):** Designing the 4-layer architecture for SERS taught me how to choose a right-sized pattern that fits the project's scope instead of over-engineering it. Facilitating the Sprint Retrospective also showed me how honest, blame-free feedback turns workflow friction into concrete improvements.
+- **Huỳnh Hoàng Anh (`2410078` – TV4: Implementation, Code Quality & Testing/QA):** Writing the sample implementation, participating in peer code inspections, and building the 40-test `pytest` suite gave me a stronger appreciation for clean code, defensive validation, and high test coverage.

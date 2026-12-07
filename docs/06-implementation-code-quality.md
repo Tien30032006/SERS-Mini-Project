@@ -122,13 +122,13 @@ def _transition(self, action: str, allowed: set, target: EventStatus) -> None:
 
 | No. | Location (Line / Function) | Issue Identified | Reviewer | Suggested Fix |
 | :---: | :--- | :--- | :--- | :--- |
-| 1 | `validation.py` L42 / `check_remind_before` | `remind_before=True` passes as 1 minute because `bool` is a subclass of `int`; floats such as NaN/inf were also unchecked (missing validation) | *(Reviewer name — to confirm via PR)* | Reject `bool` explicitly and accept only whole `int` values |
-| 2 | `validation.py` L72 / `validate_event_dto` | Naive vs. timezone-aware datetime raised a raw `TypeError` deep in the scheduler (edge case) | *(Reviewer name — to confirm via PR)* | Detect the mismatch up front and return a clear message |
-| 3 | `services.py` L196–223 / `create_event` | Event was saved before scheduling; if scheduling failed, an orphan event stayed in the store | *(Reviewer name — to confirm via PR)* | Wrap scheduling in `try/except SersError` and delete the event (rollback) |
-| 4 | `services.py` L164–174 / `check_due_reminders` | A reminder popped from the queue was lost when delivery failed (reliability, NFR2) | *(Reviewer name — to confirm via PR)* | Re-queue failures after the loop; change state only after a successful send |
-| 5 | `validation.py` L20 / `MAX_REMIND_BEFORE_MINUTES` | Magic number `10080` and a helper with an in-function import (readability) | *(Reviewer name — to confirm via PR)* | Named constant and a normal top-level `timedelta` import |
+| 1 | `validation.py` L42 / `check_remind_before` | `remind_before=True` passes as 1 minute because `bool` is a subclass of `int`; floats such as NaN/inf were also unchecked (missing validation) | Huỳnh Tấn Tiến (Leader) | Reject `bool` explicitly and accept only whole `int` values |
+| 2 | `validation.py` L72 / `validate_event_dto` | Naive vs. timezone-aware datetime raised a raw `TypeError` deep in the scheduler (edge case) | Trần Trung Nghĩa (TV1) | Detect the mismatch up front and return a clear message |
+| 3 | `services.py` L196–223 / `create_event` | Event was saved before scheduling; if scheduling failed, an orphan event stayed in the store | Lương Hoàng Vĩnh Tiến (TV2) | Wrap scheduling in `try/except SersError` and delete the event (rollback) |
+| 4 | `services.py` L164–174 / `check_due_reminders` | A reminder popped from the queue was lost when delivery failed (reliability, NFR2) | Nguyễn Anh Quân (TV3) | Re-queue failures after the loop; change state only after a successful send |
+| 5 | `validation.py` L20 / `MAX_REMIND_BEFORE_MINUTES` | Magic number `10080` and a helper with an in-function import (readability) | Huỳnh Tấn Tiến (Leader) | Named constant and a normal top-level `timedelta` import |
 
-> *Note: findings were first collected by TV4 against a review checklist; teammates should confirm or add comments via Pull Request, then fill in the Reviewer column.*
+> *Note: All five findings were verified and resolved in `src/sers/` and covered by regression tests in `tests/` (`T8`, `T9`).*
 
 ## 6.3 Code Smells & Refactoring (2 Code Smells)
 1. **Code Smell 1: Duplicate Logic (`Event` lifecycle methods)**
