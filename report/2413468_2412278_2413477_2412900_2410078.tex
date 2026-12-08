@@ -26,7 +26,7 @@
   backgroundcolor=\color{codebg},
   frame=single,
   rulecolor=\color{codeframe},
-  basicstyle=\ttfamily\fontsize{6.4pt}{7.3pt}\selectfont,
+  basicstyle=\ttfamily\fontsize{6.2pt}{7.0pt}\selectfont,
   keywordstyle=\color{codekw}\bfseries,
   commentstyle=\color{codecomment}\itshape,
   stringstyle=\color{codestr},
@@ -38,21 +38,21 @@
   tabsize=4,
   aboveskip=3pt,
   belowskip=3pt,
-  lineskip=-1.1pt
+  lineskip=-1.3pt
 }
 
 \hypersetup{urlcolor=blue,linkcolor=black,citecolor=black,colorlinks=true}
 
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \geometry{left=1.9cm,right=1.7cm,top=1.5cm,bottom=1.5cm,includeheadfoot=true,headheight=32pt}
-\setstretch{1.04}
+\setstretch{1.02}
 \setlist[itemize]{nosep,leftmargin=1.3em}
 \setlist[enumerate]{nosep,leftmargin=1.5em}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0.22em}
 \renewcommand{\arraystretch}{1.04}
-\setlength{\intextsep}{6pt plus 2pt minus 2pt}
-\setlength{\textfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{5pt plus 1pt minus 1pt}
+\setlength{\textfloatsep}{5pt plus 1pt minus 1pt}
 \setlength{\abovecaptionskip}{3pt}
 \setlength{\belowcaptionskip}{2pt}
 \hbadness=10000
@@ -268,8 +268,8 @@ This section defines \textbf{what} SERS must do and \textbf{who} it serves. All 
     \toprule
     \textbf{Priority} & \textbf{Requirements / Features} & \textbf{Rationale} \\
     \midrule
-    \textbf{Must have} & FR1 login, FR2 create, FR3 edit, FR4 delete, FR5 view, FR6 schedule reminder, FR7 send reminder & Core purpose of SERS: managing events and receiving timely reminders. \\
-    \textbf{Should have} & FR8 full lifecycle and cancel; NFR1-NFR5 & Completes event lifecycle and guarantees reliability, security, and maintainability. \\
+    \textbf{Must have} & FR1 login, FR2 create, FR3 edit, FR4 delete, FR5 view, FR6 schedule reminder, FR7 send reminder, FR8 lifecycle \& cancel & Core purpose of SERS: managing events, lifecycle states, and receiving timely reminders. \\
+    \textbf{Should have} & NFR1-NFR5 (performance, reliability, security, usability, maintainability) & Guarantees system reliability, ownership security, and $\ge 70\%$ testability. \\
     \textbf{Could have} & FR9 share/invite; FR10 admin functions & Optional per specification; adds value without blocking core flow. \\
     \textbf{Won't have} & Recurring events; external calendar sync; SMS reminders; file attachments & Outside concept scope; deferred to future releases. \\
     \bottomrule
@@ -304,7 +304,7 @@ Our team selected \textbf{Scrum} for our two-week development window (\textbf{No
 \begin{itemize}
   \item \textbf{Alignment with Objectives:} Directly matches the project's focus on Agile methods, User Stories, and MoSCoW prioritization via a prioritized Product Backlog and Sprint Backlogs.
   \item \textbf{Fit for Team and Timeline:} Two 1-week sprints for 5 members keep tasks modular, parallelizable, and transparent without heavyweight upfront overhead.
-  \item \textbf{Early Consistency and Risk Control:} Sprint reviews align class/method names across all sections early while guaranteeing Must-have features (FR1-FR7) finish before optional extensions.
+  \item \textbf{Early Consistency and Risk Control:} Sprint reviews align class/method names across all sections early while guaranteeing Must-have features (FR1-FR8) finish before optional extensions.
 \end{itemize}
 
 \subsection{Product Backlog, Planning Poker (0-21 Scale), and Sprint Backlogs}
@@ -318,11 +318,11 @@ Effort was estimated by the team using \textbf{Planning Poker} on the modified F
     \textbf{ID} & \textbf{Product Backlog Item} & \textbf{Linked Req} & \textbf{MoSCoW} & \textbf{Pts} & \textbf{Sprint} & \textbf{Owner} \\
     \midrule
     PB1 & System Description, repo setup \& Scrum plan & Scope, Process & Must & 3 & Sprint 1 & Huỳnh Tấn Tiến \\
-    PB2 & Stakeholders, FR1-FR10, NFR1-NFR5, US1-US8 & FR1-FR10 & Must & 8 & Sprint 1 & Trần Trung Nghĩa \\
+    PB2 & Stakeholders, FR1-FR8 (core), FR9-FR10, NFR1-NFR5 & FR1-FR8 & Must & 8 & Sprint 1 & Trần Trung Nghĩa \\
     PB3 & UML Diagrams (Sequence, State, Class) & FR2, FR6-FR8 & Must & 8 & Sprint 1 & Lương Hoàng Vĩnh Tiến \\
-    PB4 & 4-Layer Architecture, Diagram \& Tech Stack & NFR1-NFR5 & Must & 5 & Sprint 1 & Nguyễn Anh Quân \\
-    PB5 & Core sample implementation (\texttt{src/sers/}) & FR2, FR4, FR6-8 & Must & 8 & Sprint 2 & Huỳnh Hoàng Anh \\
-    PB6 & Peer Code Inspection \& 2 refactorings & NFR5 & Must & 3 & Sprint 2 & Huỳnh Hoàng Anh + All \\
+    PB4 & 4-Layer Architecture, Diagram \& Tech Stack & NFR1-NFR5 & Should & 5 & Sprint 1 & Nguyễn Anh Quân \\
+    PB5 & Core sample implementation (\texttt{src/sers/}) & FR2, FR4, FR6-FR8 & Must & 8 & Sprint 2 & Huỳnh Hoàng Anh \\
+    PB6 & Peer Code Inspection \& 2 refactorings & NFR5 & Should & 3 & Sprint 2 & Huỳnh Hoàng Anh + All \\
     PB7 & Test Plan, Cases (T1-T10) \& \texttt{pytest} suite & US1, US3, US5-6 & Must & 5 & Sprint 2 & Huỳnh Hoàng Anh \\
     PB8 & Retrospective \& final PDF compilation & Reflection & Must & 2 & Sprint 2 & Nguyễn Anh Quân, Huỳnh Tấn Tiến \\
     \midrule
@@ -350,14 +350,14 @@ Effort was estimated by the team using \textbf{Planning Poker} on the modified F
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.76\linewidth,height=0.30\textheight,keepaspectratio]{../diagrams/burndown-chart.png}
-  \caption[Simulated 14-Day Scrum Burndown Chart]{Simulated 14-day Scrum Burndown Chart tracking ideal vs. actual remaining Story Points (42 to 0) across Sprint~1 and Sprint~2. A minor mid-sprint lag during UML/code signature alignment (Days 4-6) was recovered after the Sprint~1 review.}
+  \caption[Simulated 14-Day Scrum Burndown Chart]{Simulated 14-day Scrum Burndown Chart tracking ideal vs. actual remaining Story Points (42 to 0) across Sprint~1 and Sprint~2. A minor mid-sprint lag during UML/architecture alignment (Days 4-6) was recovered after the Sprint~1 review.}
   \label{fig:burndown}
 \end{figure}
 
 % -----------------------------------------------------------------------------
 \section{System Modeling}
 
-All three UML diagrams were authored in Visual Paradigm and verified against Section~2, Section~5, and \texttt{src/sers/}. UML diagrams follow \texttt{camelCase} naming (e.g., \texttt{scheduleReminder}), matching PEP~8 \texttt{snake\_case} names (\texttt{schedule\_reminder}) in Python. Passing the \texttt{Event} object into \texttt{scheduleReminder(event, minutes)} lets the scheduler read \texttt{startTime} and call \texttt{event.schedule()} without an extra repository lookup.
+All three UML diagrams were authored in Visual Paradigm and verified against Section~2, Section~5, and \texttt{src/sers/}. UML diagrams use \texttt{camelCase} naming (e.g., \texttt{scheduleReminder}), while the Python implementation uses equivalent PEP~8 \texttt{snake\_case} names (\texttt{schedule\_reminder}). Passing the \texttt{Event} object into \texttt{scheduleReminder(event, minutes)} lets the scheduler read \texttt{startTime} and call \texttt{event.schedule()} without an extra repository lookup.
 
 \begin{figure}[H]
   \centering
@@ -376,7 +376,7 @@ All three UML diagrams were authored in Visual Paradigm and verified against Sec
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.92\linewidth,height=0.35\textheight,keepaspectratio]{../diagrams/Class diagram.png}
-  \caption[Class Diagram: Domain, Service, and Repository Packages]{Class Diagram organized into \textbf{Domain}, \textbf{Service}, and \textbf{Repository} packages matching the 4-Layer Architecture. Ownership parameters (\texttt{userId}) enforce NFR3, and \texttt{NotificationService} persists the \texttt{NOTIFIED} state via \texttt{EventRepository} after successful delivery.}
+  \caption[Class Diagram: Domain, Service, and Repository Packages]{Class Diagram organized into \textbf{Domain}, \textbf{Service}, and \textbf{Repository} packages (covering the Business Logic and Data Access layers, while Presentation and Infrastructure are shown in Fig.~\ref{fig:arch}). Ownership parameters (\texttt{userId}) enforce NFR3, and \texttt{NotificationService} persists the \texttt{NOTIFIED} state via \texttt{EventRepository} after successful delivery.}
   \label{fig:class}
 \end{figure}
 
@@ -388,7 +388,7 @@ SERS adopts the \textbf{Layered Architecture (4-Layer Pattern)}: Presentation, B
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.50\linewidth,height=0.32\textheight,keepaspectratio]{../diagrams/Architecture Diagram.drawio.png}
+  \includegraphics[width=0.95\linewidth,height=0.34\textheight,keepaspectratio]{../diagrams/Architecture Diagram.jpg}
   \caption[High-Level 4-Layer Architecture Diagram of SERS]{High-Level 4-Layer Architecture Diagram of SERS illustrating external actors, layer boundaries, service orchestration, repository abstractions, and external notification channels.}
   \label{fig:arch}
 \end{figure}
@@ -425,7 +425,7 @@ SERS adopts the \textbf{Layered Architecture (4-Layer Pattern)}: Presentation, B
 \section{Implementation and Code Quality}
 
 \subsection{Core Code Listing (110 Lines)}
-The full source resides in \texttt{src/sers/} (\texttt{exceptions.py}, \texttt{models.py}, \texttt{validation.py}, \texttt{repositories.py}, \texttt{services.py}). Listing~1 presents the complete core path (110 lines) demonstrating \textbf{Create Event}, \textbf{Schedule Reminder}, \textbf{Send Reminder}, and the \textbf{Event lifecycle guard} (FR2, FR6, FR7, FR8). The scheduler maintains a min-heap (\texttt{heapq}) so each tick costs $O(k \log n)$ for $k$ due reminders instead of $O(n)$, and cancelled reminders are skipped lazily on pop.
+The full source resides in \texttt{src/sers/} (\texttt{exceptions.py}, \texttt{models.py}, \texttt{validation.py}, \texttt{repositories.py}, \texttt{services.py}). Listing~1 presents the complete core path (110 lines) demonstrating \textbf{Create Event}, \textbf{Schedule Reminder}, \textbf{Send Reminder}, and the \textbf{Event lifecycle guard} (FR2, FR6, FR7, FR8). The scheduler maintains a min-heap (\texttt{heapq}) so each tick costs $O(k \log n)$ for $k$ due reminders instead of $O(n)$, and cancelled reminders are skipped lazily on pop. Note on scope: \texttt{Event.complete()} (\texttt{NOTIFIED} $\rightarrow$ \texttt{COMPLETED} after \texttt{endTime}) and \texttt{update\_event} (FR3) are modeled in Section~4, while automatic end-time completion polling and full edit-event orchestration remain outside this 110-line core sample (events without reminders stay in \texttt{CREATED} until cancelled or deleted).
 
 \begin{lstlisting}[style=pycode,caption={Core Validation, Event Creation, Reminder Scheduling/Delivery, and Lifecycle Guard (\texttt{src/sers/}).}]
 # validation.py - Input validation shared by create_event and schedule_reminder
@@ -573,7 +573,7 @@ def cancel(self) -> None:
 
 \subsection{Test Plan}
 \begin{itemize}
-  \item \textbf{Selected Scope:} US1 Create Event (FR2, FR6), US5 Receive Reminder (FR7), US3/US6 Delete and Cancel with ownership checks (FR4, FR8, NFR3).
+  \item \textbf{Selected Scope (3 Core Capabilities):} (1) Event Creation with validation and optional reminder (US1, FR2, FR6), (2) Automated Reminder Delivery with retry (US5, FR7), and (3) Event Cancellation and Deletion with ownership checks (US3/US6, FR4, FR8, NFR3).
   \item \textbf{Objective:} Verify acceptance criteria, reject invalid inputs without saving data, and ensure reminders fire once on time and never for cancelled or deleted events.
   \item \textbf{Test Levels:} Unit (validators, \texttt{Event} state machine, \texttt{Reminder}), Integration (\texttt{EventService} + \texttt{ReminderScheduler} + \texttt{NotificationService} + repositories), and System-style scenario (create, advance clock, deliver).
   \item \textbf{Test Methods:} Black-box (equivalence classes and boundary values on title, start time, \texttt{remind\_before}) and White-box (tombstone skipping, delivery retry, channel fallback, rollback).
@@ -609,7 +609,7 @@ def cancel(self) -> None:
 \section{Reflection and Retrospective}
 
 \subsection{Sprint Retrospective (Start / Stop / Continue)}
-At the end of Sprint~2, all five members held a short retrospective meeting structured by the \textbf{Start / Stop / Continue} framework:
+At the end of Sprint~2 (\textbf{December 7, 2026, 20:00}), all five members held a 30-minute retrospective meeting structured by the \textbf{Start / Stop / Continue} framework:
 
 \begin{table}[H]
   \centering
@@ -620,14 +620,14 @@ At the end of Sprint~2, all five members held a short retrospective meeting stru
     \midrule
     \textbf{Start} &
       (1) Hold short 10-minute stand-ups twice a week to surface blockers early.
-      (2) Apply a simple Definition of Done (DoD) checklist verifying consistent class and method names across User Stories, UML, architecture, code, and tests before closing items.
+      (2) Apply a simple Definition of Done (DoD) checklist verifying consistent \texttt{camelCase}/\texttt{snake\_case} signatures across User Stories, UML, architecture, code, and tests before closing items (avoiding the signature mismatch caught before Sprint~2).
       (3) Update the Burndown Chart immediately after completing each task instead of at sprint end. \\
     \textbf{Stop} &
-      (1) Stop rushing Planning Poker estimates; UML modeling and refactoring required more effort than initially estimated.
+      (1) Stop rushing Planning Poker estimates; Sprint~1 UML/architecture alignment caused a Days 4-6 Burndown lag and required more effort than initially estimated.
       (2) Stop working in isolation until late in a sprint, which created extra sync overhead between Google Drive and GitHub.
       (3) Stop delaying peer reviews on draft diagrams and code samples. \\
     \textbf{Continue} &
-      (1) Continue using MoSCoW prioritization to finish Must-have features (FR1-FR7) before optional ones (FR9-FR10).
+      (1) Continue using MoSCoW prioritization to finish Must-have features (FR1-FR8) before optional ones (FR9-FR10).
       (2) Continue maintaining a shared GitHub repository and single naming standard (\texttt{EventService}, \texttt{ReminderScheduler}, \texttt{EventRepository}).
       (3) Continue peer code inspections and automated \texttt{pytest} coverage checks to catch edge cases early. \\
     \bottomrule
@@ -636,11 +636,12 @@ At the end of Sprint~2, all five members held a short retrospective meeting stru
 \end{table}
 
 \subsection{Overall Lessons Learned}
+\vspace{-2pt}
 Building SERS with Scrum showed our team that effective software engineering depends equally on disciplined process and technical design. Decomposing work into a Product Backlog and two Sprint Backlogs with Planning Poker demonstrated how effort estimation improves through short feedback loops, particularly for coupled artifacts such as UML diagrams, sample code, and QA tests. MoSCoW prioritization kept scope focused on core event and reminder functionality rather than out-of-scope additions. Most importantly, end-to-end traceability and peer code inspection kept class signatures synchronized and caught validation edge cases and code smells far faster than working alone.
 
 \subsection{Personal Reflections}
 \scriptsize
-\begin{itemize}
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\topsep}{2pt}
   \item \textbf{Huỳnh Tấn Tiến (2413468):} Coordinating five members across two sprints highlighted how clear ownership, unified naming conventions, and early synchronization between GitHub and Google Drive keep a multi-author engineering report cohesive.
   \item \textbf{Trần Trung Nghĩa (2412278):} Writing stakeholders, requirements, user stories, and the traceability matrix showed how concrete acceptance criteria guide downstream UML design and QA testing.
   \item \textbf{Lương Hoàng Vĩnh Tiến (2413477):} Modeling the Sequence, State Machine, and Class diagrams and aligning every method signature with the requirements and Python code taught me how iterative reviews prevent design drift.
