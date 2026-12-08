@@ -4,7 +4,7 @@
 
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{article}}
 \ProcessOptions\relax
-\LoadClass[12pt,a4paper]{article}
+\LoadClass[10pt,a4paper]{article}
 
 \RequirePackage{iftex}
 \ifPDFTeX
