@@ -125,11 +125,11 @@
       \hline
       \textbf{No.} & \textbf{Full Name} & \textbf{Student ID} & \textbf{Role \& Contribution} \\
       \hline
-      1 & Huỳnh Tấn Tiến & 2413468 & Leader: System Description, Scrum Planning \& Report Integration \\
-      2 & Trần Trung Nghĩa & 2412278 & TV1: Requirements Engineering \\
-      3 & Lương Hoàng Vĩnh Tiến & 2413477 & TV2: System Modeling (UML Diagrams) \\
-      4 & Nguyễn Anh Quân & 2412900 & TV3: Architecture Design \& Retrospective \\
-      5 & Huỳnh Hoàng Anh & 2410078 & TV4: Implementation, Code Quality \& QA Testing \\
+      1 & Huỳnh Tấn Tiến & 2413468 & System Description, Scrum Planning \& Report Integration \\
+      2 & Trần Trung Nghĩa & 2412278 & Requirements Engineering \\
+      3 & Lương Hoàng Vĩnh Tiến & 2413477 & System Modeling (UML Diagrams) \\
+      4 & Nguyễn Anh Quân & 2412900 & Architecture Design \& Retrospective \\
+      5 & Huỳnh Hoàng Anh & 2410078 & Implementation, Code Quality \& QA Testing \\
       \hline
     \end{tabular}
 
@@ -314,18 +314,18 @@ Effort was estimated by the team using \textbf{Planning Poker} on the modified F
 \begin{table}[H]
   \centering
   \scriptsize
-  \begin{tabularx}{\textwidth}{@{}p{0.7cm}Yp{2.2cm}p{1.45cm}p{0.8cm}p{1.3cm}p{1.85cm}@{}}
+  \begin{tabularx}{\textwidth}{@{}p{0.7cm}Yp{1.65cm}p{1.45cm}p{0.7cm}p{1.2cm}p{2.9cm}@{}}
     \toprule
     \textbf{ID} & \textbf{Product Backlog Item} & \textbf{Linked Req} & \textbf{MoSCoW} & \textbf{Pts} & \textbf{Sprint} & \textbf{Owner} \\
     \midrule
-    PB1 & System Description, repo setup \& Scrum plan & Scope, Process & Must & 3 & Sprint 1 & Leader \\
-    PB2 & Stakeholders, FR1-FR10, NFR1-NFR5, US1-US8 & FR1-FR10 & Must & 8 & Sprint 1 & TV1 \\
-    PB3 & UML Diagrams (Sequence, State, Class) & FR2, FR6-FR8 & Must & 8 & Sprint 1 & TV2 \\
-    PB4 & 4-Layer Architecture, Diagram \& Tech Stack & NFR1-NFR5 & Must & 5 & Sprint 1 & TV3 \\
-    PB5 & Core sample implementation (\texttt{src/sers/}) & FR2, FR4, FR6-8 & Must & 8 & Sprint 2 & TV4 \\
-    PB6 & Peer Code Inspection \& 2 refactorings & NFR5 & Must & 3 & Sprint 2 & TV4 + All \\
-    PB7 & Test Plan, Cases (T1-T10) \& \texttt{pytest} suite & US1, US3, US5-6 & Must & 5 & Sprint 2 & TV4 \\
-    PB8 & Retrospective \& final PDF compilation & Reflection & Must & 2 & Sprint 2 & TV3 + Leader \\
+    PB1 & System Description, repo setup \& Scrum plan & Scope, Process & Must & 3 & Sprint 1 & Huỳnh Tấn Tiến \\
+    PB2 & Stakeholders, FR1-FR10, NFR1-NFR5, US1-US8 & FR1-FR10 & Must & 8 & Sprint 1 & Trần Trung Nghĩa \\
+    PB3 & UML Diagrams (Sequence, State, Class) & FR2, FR6-FR8 & Must & 8 & Sprint 1 & Lương Hoàng Vĩnh Tiến \\
+    PB4 & 4-Layer Architecture, Diagram \& Tech Stack & NFR1-NFR5 & Must & 5 & Sprint 1 & Nguyễn Anh Quân \\
+    PB5 & Core sample implementation (\texttt{src/sers/}) & FR2, FR4, FR6-8 & Must & 8 & Sprint 2 & Huỳnh Hoàng Anh \\
+    PB6 & Peer Code Inspection \& 2 refactorings & NFR5 & Must & 3 & Sprint 2 & Huỳnh Hoàng Anh + All \\
+    PB7 & Test Plan, Cases (T1-T10) \& \texttt{pytest} suite & US1, US3, US5-6 & Must & 5 & Sprint 2 & Huỳnh Hoàng Anh \\
+    PB8 & Retrospective \& final PDF compilation & Reflection & Must & 2 & Sprint 2 & Nguyễn Anh Quân, Huỳnh Tấn Tiến \\
     \midrule
     \multicolumn{4}{r}{\textbf{Total Planned Effort}} & \textbf{42} & \textbf{2 Sprints} & \textbf{5 Members} \\
     \bottomrule
@@ -549,11 +549,11 @@ def cancel(self) -> None:
     \toprule
     \textbf{No.} & \textbf{Location} & \textbf{Issue Identified} & \textbf{Reviewer} & \textbf{Suggested Fix} \\
     \midrule
-    1 & \texttt{validation.py} \texttt{check\_remind\_before} & \texttt{True} passed as 1 min (\texttt{bool} subclasses \texttt{int}); NaN/inf unchecked. & Huỳnh Tấn Tiến (Leader) & Explicitly reject \texttt{bool}; accept only whole \texttt{int}. \\
-    2 & \texttt{validation.py} \texttt{validate\_event\_dto} & Naive vs. aware datetime raised raw \texttt{TypeError} deep in scheduler. & Trần Trung Nghĩa (TV1) & Detect mismatch up front and return clear error. \\
-    3 & \texttt{services.py} \texttt{create\_event} & Event saved before scheduling left orphan record on failure. & Lương Hoàng Vĩnh Tiến (TV2) & Wrap in \texttt{try/except SersError} and delete (rollback). \\
-    4 & \texttt{services.py} \texttt{check\_due\_reminders} & Popped reminder was lost if delivery failed (NFR2). & Nguyễn Anh Quân (TV3) & Re-queue failures after loop; mark notified only on success. \\
-    5 & \texttt{validation.py} \texttt{MAX\_REMIND\_BEFORE} & Magic number \texttt{10080} and in-function import hurt readability. & Huỳnh Tấn Tiến (Leader) & Extract named constant and top-level \texttt{timedelta} import. \\
+    1 & \texttt{validation.py} \texttt{check\_remind\_before} & \texttt{True} passed as 1 min (\texttt{bool} subclasses \texttt{int}); NaN/inf unchecked. & Huỳnh Tấn Tiến & Explicitly reject \texttt{bool}; accept only whole \texttt{int}. \\
+    2 & \texttt{validation.py} \texttt{validate\_event\_dto} & Naive vs. aware datetime raised raw \texttt{TypeError} deep in scheduler. & Trần Trung Nghĩa & Detect mismatch up front and return clear error. \\
+    3 & \texttt{services.py} \texttt{create\_event} & Event saved before scheduling left orphan record on failure. & Lương Hoàng Vĩnh Tiến & Wrap in \texttt{try/except SersError} and delete (rollback). \\
+    4 & \texttt{services.py} \texttt{check\_due\_reminders} & Popped reminder was lost if delivery failed (NFR2). & Nguyễn Anh Quân & Re-queue failures after loop; mark notified only on success. \\
+    5 & \texttt{validation.py} \texttt{MAX\_REMIND\_BEFORE} & Magic number \texttt{10080} and in-function import hurt readability. & Huỳnh Tấn Tiến & Extract named constant and top-level \texttt{timedelta} import. \\
     \bottomrule
   \end{tabularx}
   \caption{Peer Code Inspection Findings and Resolutions (verified by regression tests T8-T9).}
@@ -604,7 +604,7 @@ def cancel(self) -> None:
   \caption{QA Test Cases (T1-T10) mapped directly to \texttt{pytest} functions (\texttt{test\_t1\_...} to \texttt{test\_t10\_...}).}
 \end{table}
 
-\textbf{Automation Evidence:} Running \texttt{pytest --cov=src/sers} across \texttt{tests/test\_create\_event.py}, \texttt{tests/test\_reminders.py}, and \texttt{tests/test\_models.py} produces \textbf{40 passed in 0.12s} with \textbf{99\% total coverage} (\texttt{exceptions.py}: 100\%, \texttt{models.py}: 100\%, \texttt{repositories.py}: 100\%, \texttt{validation.py}: 98\%, \texttt{services.py}: 97\%), exceeding the 70\% NFR5 target.
+\textbf{Automation Evidence:} Running \texttt{pytest --cov=src/sers} across \texttt{tests/\allowbreak test\_\allowbreak create\_\allowbreak event.py}, \texttt{tests/\allowbreak test\_\allowbreak reminders.py}, and \texttt{tests/\allowbreak test\_\allowbreak models.py} produces \textbf{40 passed in 0.12s} with \textbf{99\% total coverage} (\texttt{exceptions.py}: 100\%, \texttt{models.py}: 100\%, \texttt{repositories.py}: 100\%, \texttt{validation.py}: 98\%, \texttt{services.py}: 97\%), exceeding the 70\% NFR5 target.
 
 % -----------------------------------------------------------------------------
 \section{Reflection and Retrospective}
@@ -642,11 +642,11 @@ Building SERS with Scrum showed our team that effective software engineering dep
 \subsection{Personal Reflections}
 \scriptsize
 \begin{itemize}
-  \item \textbf{Huỳnh Tấn Tiến (2413468, Leader):} Coordinating five members across two sprints highlighted how clear ownership, unified naming conventions, and early synchronization between GitHub and Google Drive keep a multi-author engineering report cohesive.
-  \item \textbf{Trần Trung Nghĩa (2412278, TV1):} Writing stakeholders, requirements, user stories, and the traceability matrix showed how concrete acceptance criteria guide downstream UML design and QA testing.
-  \item \textbf{Lương Hoàng Vĩnh Tiến (2413477, TV2):} Modeling the Sequence, State Machine, and Class diagrams and aligning every method signature with the requirements and Python code taught me how iterative reviews prevent design drift.
-  \item \textbf{Nguyễn Anh Quân (2412900, TV3):} Designing the 4-layer architecture taught me to pick a right-sized pattern rather than over-engineering, and facilitating the retrospective turned workflow friction into actionable improvements.
-  \item \textbf{Huỳnh Hoàng Anh (2410078, TV4):} Implementing the sample service layer, resolving peer-inspection findings, and writing the 40-test \texttt{pytest} suite deepened my understanding of clean refactoring, defensive validation, and automated coverage.
+  \item \textbf{Huỳnh Tấn Tiến (2413468):} Coordinating five members across two sprints highlighted how clear ownership, unified naming conventions, and early synchronization between GitHub and Google Drive keep a multi-author engineering report cohesive.
+  \item \textbf{Trần Trung Nghĩa (2412278):} Writing stakeholders, requirements, user stories, and the traceability matrix showed how concrete acceptance criteria guide downstream UML design and QA testing.
+  \item \textbf{Lương Hoàng Vĩnh Tiến (2413477):} Modeling the Sequence, State Machine, and Class diagrams and aligning every method signature with the requirements and Python code taught me how iterative reviews prevent design drift.
+  \item \textbf{Nguyễn Anh Quân (2412900):} Designing the 4-layer architecture taught me to pick a right-sized pattern rather than over-engineering, and facilitating the retrospective turned workflow friction into actionable improvements.
+  \item \textbf{Huỳnh Hoàng Anh (2410078):} Implementing the sample service layer, resolving peer-inspection findings, and writing the 40-test \texttt{pytest} suite deepened my understanding of clean refactoring, defensive validation, and automated coverage.
 \end{itemize}
 \normalsize
 
