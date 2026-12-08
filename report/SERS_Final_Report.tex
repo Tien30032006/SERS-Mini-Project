@@ -1,0 +1,585 @@
+%% =============================================================================
+%%  Smart Event Reminder System (SERS) - Software Engineering (CO3001) Report
+%%  HCMUT LaTeX Report Template (compile with XeLaTeX twice)
+%% =============================================================================
+\documentclass{hcmut-report}
+\usepackage{microtype}
+\AtBeginDocument{\color{black}}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{longtable}
+\usepackage{float}
+\usepackage{listings}
+
+\definecolor{codebg}{rgb}{0.96,0.97,0.98}
+\definecolor{codeframe}{rgb}{0.82,0.85,0.90}
+\definecolor{codekw}{rgb}{0.11,0.31,0.68}
+\definecolor{codecomment}{rgb}{0.38,0.45,0.53}
+\definecolor{codestr}{rgb}{0.10,0.48,0.28}
+
+\lstdefinestyle{pycode}{
+  language=Python,
+  backgroundcolor=\color{codebg},
+  frame=single,
+  rulecolor=\color{codeframe},
+  basicstyle=\ttfamily\scriptsize,
+  keywordstyle=\color{codekw}\bfseries,
+  commentstyle=\color{codecomment}\itshape,
+  stringstyle=\color{codestr},
+  numbers=left,
+  numberstyle=\tiny\color{codecomment},
+  numbersep=6pt,
+  breaklines=true,
+  showstringspaces=false,
+  tabsize=4,
+  aboveskip=4pt,
+  belowskip=4pt
+}
+
+\hypersetup{urlcolor=blue,linkcolor=black,citecolor=black,colorlinks=true}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\geometry{left=2.2cm,right=1.8cm,top=1.8cm,bottom=1.8cm,includeheadfoot=true,headheight=34pt}
+\setstretch{1.12}
+\setlist[itemize]{nosep,leftmargin=1.3em}
+\setlist[enumerate]{nosep,leftmargin=1.5em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.25em}
+\renewcommand{\arraystretch}{1.08}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{2pt}
+\hbadness=10000
+\hfuzz=100pt
+\emergencystretch=3em
+
+\begin{document}
+\pagenumbering{roman}
+\hypersetup{pageanchor=false}
+
+% --- Cover Page (HCMUT CO3001 Standard Template) ------------------------------
+\begin{titlepage}
+  \begin{tikzpicture}[remember picture,overlay,inner sep=0,outer sep=0]
+    \draw[blue!70!black,line width=4pt]
+      ([xshift=-1.5cm,yshift=-2cm]current page.north east) coordinate (A) --
+      ([xshift=1.5cm,yshift=-2cm]current page.north west) coordinate (B) --
+      ([xshift=1.5cm,yshift=2cm]current page.south west) coordinate (C) --
+      ([xshift=-1.5cm,yshift=2cm]current page.south east) coordinate (D) -- cycle;
+
+    \draw ([yshift=0.5cm,xshift=-0.5cm]A) -- ([yshift=0.5cm,xshift=0.5cm]B) --
+      ([yshift=-0.5cm,xshift=0.5cm]B) -- ([yshift=-0.5cm,xshift=-0.5cm]B) --
+      ([yshift=0.5cm,xshift=-0.5cm]C) -- ([yshift=0.5cm,xshift=0.5cm]C) --
+      ([yshift=-0.5cm,xshift=0.5cm]C) -- ([yshift=-0.5cm,xshift=-0.5cm]D) --
+      ([yshift=0.5cm,xshift=-0.5cm]D) -- ([yshift=0.5cm,xshift=0.5cm]D) --
+      ([yshift=-0.5cm,xshift=0.5cm]A) -- ([yshift=-0.5cm,xshift=-0.5cm]A) --
+      ([yshift=0.5cm,xshift=-0.5cm]A);
+
+    \draw ([yshift=-0.3cm,xshift=0.3cm]A) -- ([yshift=-0.3cm,xshift=-0.3cm]B) --
+      ([yshift=0.3cm,xshift=-0.3cm]B) -- ([yshift=0.3cm,xshift=0.3cm]B) --
+      ([yshift=-0.3cm,xshift=0.3cm]C) -- ([yshift=-0.3cm,xshift=-0.3cm]C) --
+      ([yshift=0.3cm,xshift=-0.3cm]C) -- ([yshift=0.3cm,xshift=0.3cm]D) --
+      ([yshift=-0.3cm,xshift=0.3cm]D) -- ([yshift=-0.3cm,xshift=-0.3cm]D) --
+      ([yshift=0.3cm,xshift=-0.3cm]A) -- ([yshift=0.3cm,xshift=0.3cm]A) --
+      ([yshift=-0.3cm,xshift=0.3cm]A);
+  \end{tikzpicture}
+
+  \begin{center}
+    \vspace*{-1.8cm}
+    \textbf{\large VIETNAM NATIONAL UNIVERSITY - HO CHI MINH CITY} \\[0.2cm]
+    \textbf{\large HO CHI MINH CITY UNIVERSITY OF TECHNOLOGY} \\[0.2cm]
+    \textbf{\large FACULTY OF COMPUTER SCIENCE AND ENGINEERING} \\[0.9cm]
+    \includegraphics[scale=0.35]{graphics/hcmut.png} \\[0.5cm]
+
+    {\fontsize{14pt}{20pt}\selectfont\bfseries Software Engineering - CO3001} \\[0.25cm]
+    \noindent\rule{7cm}{1pt} \\[0.25cm]
+    {\fontsize{24pt}{22pt}\selectfont\bfseries MINI PROJECT REPORT} \\[0.1cm]
+    \noindent\rule{7cm}{1pt} \\[0.45cm]
+
+    {\fontsize{18pt}{22pt}\selectfont\bfseries Smart Event Reminder System (SERS)} \\[0.2cm]
+    {\fontsize{12pt}{16pt}\selectfont\bfseries Applying End-to-End Software Engineering Processes,\\UML Modeling, Layered Architecture, and Quality Assurance} \\[0.35cm]
+    {\fontsize{13pt}{18pt}\selectfont\bfseries Class TN01 - Semester 261} \\[0.35cm]
+
+    \textbf{Instructor:} Nguyễn Thành Công \\[0.2cm]
+    \textbf{Group Members:} \\[0.15cm]
+    \renewcommand{\arraystretch}{1.1}
+    \small
+    \begin{tabular}{|c|l|c|p{6.5cm}|}
+      \hline
+      \textbf{No.} & \textbf{Full Name} & \textbf{Student ID} & \textbf{Role \& Contribution} \\
+      \hline
+      1 & Huỳnh Tấn Tiến & 2413468 & Leader: System Description, Scrum Planning \& Report Integration \\
+      2 & Trần Trung Nghĩa & 2412278 & TV1: Requirements Engineering \\
+      3 & Lương Hoàng Vĩnh Tiến & 2413477 & TV2: System Modeling (UML Diagrams) \\
+      4 & Nguyễn Anh Quân & 2412900 & TV3: Architecture Design \& Retrospective \\
+      5 & Huỳnh Hoàng Anh & 2410078 & TV4: Implementation, Code Quality \& QA Testing \\
+      \hline
+    \end{tabular}
+
+    \vfill
+    {\large \textit{Ho Chi Minh City, 12/2026}}
+  \end{center}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+% --- Front Matter (TOC + LOF on one concise page) -----------------------------
+\newpage
+\renewcommand{\contentsname}{\Large\bfseries TABLE OF CONTENTS}
+\setcounter{tocdepth}{2}
+\tableofcontents
+\vspace{0.8cm}
+\listoffigures
+\clearpage
+
+% =============================================================================
+%  MAIN REPORT CONTENT (Sections 1 to 8)
+% =============================================================================
+\pagenumbering{arabic}
+
+\section{System Description}
+
+\subsection{Overview}
+The \textbf{Smart Event Reminder System (SERS)} is a lightweight software system designed to help users organize personal and collaborative schedules by managing events and delivering timely reminders before each event begins. This mini project applies the complete software engineering lifecycle: requirements engineering, Agile Scrum planning, UML modeling, layered architecture design, clean sample implementation, peer code inspection, automated testing, and team retrospective.
+
+\subsection{Main Functions}
+\begin{itemize}
+  \item \textbf{Event Management:} Create, edit, view, cancel, and delete events with strict input validation (non-empty title, future start time, and valid end time).
+  \item \textbf{Event Details:} Store structured metadata including title, description, start/end date and time, and an optional location.
+  \item \textbf{Automated Reminders:} Configure reminder offsets (\texttt{remindBefore} in minutes) and trigger timely notifications through pluggable delivery channels (\texttt{EmailChannel}, \texttt{PushChannel}).
+  \item \textbf{Event Lifecycle Tracking:} Enforce a well-defined state machine (\texttt{CREATED -> SCHEDULED -> NOTIFIED -> COMPLETED / CANCELLED}) with ownership checks.
+  \item \textbf{Optional Extensions:} Share events by inviting other users via email (\texttt{Invitation} with \texttt{PENDING / ACCEPTED / DECLINED} states) and enable administrators to lock accounts or view system reports.
+\end{itemize}
+
+\subsection{Scope and Boundaries}
+SERS is designed at the concept level: no full production UI deployment or external database server is required. Instead, the design prioritizes requirement traceability, cross-section UML consistency, architectural clarity, clean sample code (\texttt{src/sers/}), and verifiable automated tests (\texttt{tests/}) backed by in-memory repositories and fake notification channels. Out-of-scope features for this release (recurring events, third-party calendar synchronization, SMS gateways, and file attachments) are explicitly deferred.
+
+% -----------------------------------------------------------------------------
+\section{Requirements Engineering}
+
+This section defines \textbf{what} SERS must do and \textbf{who} it serves. All requirement IDs (\texttt{FR}, \texttt{NFR}, \texttt{US}) trace directly to the UML diagrams (Section~4), layered architecture (Section~5), sample code (Section~6), and test cases (Section~7).
+
+\subsection{Stakeholders}
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}p{2.5cm}p{3.0cm}YY@{}}
+    \toprule
+    \textbf{Stakeholder} & \textbf{Role} & \textbf{Needs / Interest} & \textbf{Interaction with SERS} \\
+    \midrule
+    \textbf{User} & Primary actor; manages events and receives reminders. & Quick event management, reliable reminders, optional sharing. & Logs in; creates, edits, deletes, views events; sets reminders; answers invitations. \\
+    \textbf{Admin} & Manages accounts and system data (optional). & Prevent misuse; monitor system usage. & Locks user accounts (\texttt{lockUser}); views reports (\texttt{viewSystemReport}). \\
+    \textbf{Notification Service} & Triggers and delivers reminders before events occur. & Receives due reminders and delivers them on time. & \texttt{ReminderScheduler} triggers \texttt{NotificationService} via \texttt{EmailChannel} / \texttt{PushChannel}. \\
+    \textbf{Project Team} & Designers and developers of SERS. & Clear, consistent, testable requirements. & Elicits, models, implements, inspects, and tests the system. \\
+    \textbf{Instructor} & Evaluates process and documentation. & Evidence of sound engineering process and clarity. & Assesses the final report against the rubric. \\
+    \bottomrule
+  \end{tabularx}
+  \caption{SERS Stakeholders and Roles.}
+\end{table}
+
+\subsection{Functional Requirements}
+\begin{table}[H]
+  \centering
+  \scriptsize
+  \begin{tabularx}{\textwidth}{@{}p{1.0cm}Yp{4.9cm}@{}}
+    \toprule
+    \textbf{ID} & \textbf{Requirement Description} & \textbf{Main Model Elements} \\
+    \midrule
+    \textbf{FR1} & Allow a registered user to log in and log out securely. & \texttt{Account.login()}, \texttt{logout()} \\
+    \textbf{FR2} & Allow a user to create an event (title, description, start/end time, optional location) with validation (non-empty title, future start time). & \texttt{EventService.\allowbreak createEvent()}, \texttt{validate()}, \texttt{Event}, \texttt{Location} \\
+    \textbf{FR3} & Allow a user to edit the details of an event they own. & \texttt{EventService.\allowbreak updateEvent()} \\
+    \textbf{FR4} & Allow a user to delete an event they own, including its reminders. & \texttt{EventService.\allowbreak deleteEvent()} \\
+    \textbf{FR5} & Allow a user to view their event list with title, time, and status. & \texttt{User.getEvents()} \\
+    \textbf{FR6} & Allow a user to set a reminder offset (minutes before event) and schedule it. & \texttt{ReminderScheduler.\allowbreak scheduleReminder()}, \texttt{Reminder} \\
+    \textbf{FR7} & Send a reminder at trigger time via email or push and mark the event notified. & \texttt{checkDueReminders()}, \texttt{NotificationService.\allowbreak sendReminder()}, \texttt{Event.markNotified()} \\
+    \textbf{FR8} & Manage event lifecycle (\texttt{CREATED -> SCHEDULED -> NOTIFIED -> COMPLETED / CANCELLED}) and allow cancellation. & \texttt{EventStatus}, \texttt{Event.cancel()}, \texttt{Event.complete()} \\
+    \textbf{FR9} & \textit{(Optional)} Share an event by inviting others by email; invitees accept/decline. & \texttt{EventService.\allowbreak shareEvent()}, \texttt{Invitation}, \texttt{InvitationStatus} \\
+    \textbf{FR10} & \textit{(Optional)} Allow an admin to lock user accounts and view system reports. & \texttt{Admin.lockUser()}, \texttt{viewSystemReport()} \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Functional Requirements (FR1-FR10).}
+\end{table}
+
+\subsection{Non-Functional Requirements}
+\begin{table}[H]
+  \centering
+  \scriptsize
+  \begin{tabularx}{\textwidth}{@{}p{1.2cm}p{2.2cm}Yp{3.6cm}@{}}
+    \toprule
+    \textbf{ID} & \textbf{Category} & \textbf{Requirement} & \textbf{Measure} \\
+    \midrule
+    \textbf{NFR1} & Performance & Create, edit, delete, and list operations respond quickly under normal load. & $\le 2$\,s for 95\% of requests \\
+    \textbf{NFR2} & Reliability & Reminders are delivered on time; scheduler remains available. & Within $\pm 60$\,s of trigger; $\ge 99\%$ availability \\
+    \textbf{NFR3} & Security & Passwords stored only as hashes; users modify only their own events; HTTPS transport. & No plaintext passwords; ownership check on every write \\
+    \textbf{NFR4} & Usability & New user creates an event with reminder in a single form with clear error messages. & $\le 3$ steps; no training needed \\
+    \textbf{NFR5} & Maintainability & Layered structure, single-responsibility classes, unit-tested service logic. & $\ge 70\%$ unit-test coverage of service layer \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Non-Functional Requirements (NFR1-NFR5).}
+\end{table}
+
+\subsection{User Stories and Acceptance Criteria}
+\footnotesize
+\begin{enumerate}
+  \item \textbf{US1:} \textit{As a user, I want to create an event with a title, description, date, time, and optional location so that I can keep track of what I need to attend.} \\
+  \textbf{AC:} Valid title + future start time saves event as \texttt{CREATED} with confirmation; empty title or past date is rejected with a validation error; location may be empty.
+  \item \textbf{US2:} \textit{As a user, I want to edit an existing event so that I can update its details when plans change.} \\
+  \textbf{AC:} Updated fields persist and appear in the list; changing start time or reminder offset reschedules the reminder; invalid inputs follow creation validation rules.
+  \item \textbf{US3:} \textit{As a user, I want to delete an event so that outdated events no longer clutter my calendar or notify me.} \\
+  \textbf{AC:} After confirmation, the event and its reminders are removed; no reminder is sent for deleted events; other users cannot delete my event.
+  \item \textbf{US4:} \textit{As a registered user, I want to log in and see my upcoming events so that I can plan my schedule at a glance.} \\
+  \textbf{AC:} Valid credentials display events sorted by start time with title, time, and status; invalid credentials show an error and expose no data.
+  \item \textbf{US5:} \textit{As a user, I want to receive a reminder before an event so that I do not forget or miss it.} \\
+  \textbf{AC:} Event at 10:00 with \texttt{remindBefore = 10} triggers notification at 09:50 ($\pm 1$ min); reminder is marked sent and event becomes \texttt{NOTIFIED}; no reminder is sent if unset or cancelled.
+  \item \textbf{US6:} \textit{As a user, I want to cancel an event so that it is marked inactive and stops sending reminders.} \\
+  \textbf{AC:} \texttt{CREATED}, \texttt{SCHEDULED}, or \texttt{NOTIFIED} event transitions to \texttt{CANCELLED}; pending reminders are not sent.
+  \item \textbf{US7 (Optional):} \textit{As a user, I want to share an event by inviting others so that teammates can attend and be reminded.} \\
+  \textbf{AC:} Valid email creates a \texttt{PENDING} invitation and notifies invitee; response updates status to \texttt{ACCEPTED} or \texttt{DECLINED}; invalid email is rejected.
+  \item \textbf{US8 (Optional):} \textit{As an admin, I want to lock accounts and view system reports so that I can handle misuse and monitor usage.} \\
+  \textbf{AC:} Locked accounts cannot log in; report summarizes users, events, and sent reminders; non-admins are denied access.
+\end{enumerate}
+\normalsize
+
+\subsection{MoSCoW Prioritization and Traceability}
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}p{2.3cm}p{5.5cm}Y@{}}
+    \toprule
+    \textbf{Priority} & \textbf{Requirements / Features} & \textbf{Rationale} \\
+    \midrule
+    \textbf{Must have} & FR1 login, FR2 create, FR3 edit, FR4 delete, FR5 view, FR6 schedule reminder, FR7 send reminder & Core purpose of SERS: managing events and receiving timely reminders. \\
+    \textbf{Should have} & FR8 full lifecycle and cancel; NFR1-NFR5 & Completes the event model and guarantees reliability, security, and maintainability. \\
+    \textbf{Could have} & FR9 share/invite; FR10 admin functions & Optional per specification; add value without blocking core flow. \\
+    \textbf{Won't have} & Recurring events; external calendar sync; SMS reminders; file attachments & Outside concept scope; candidates for future releases. \\
+    \bottomrule
+  \end{tabularx}
+  \caption{MoSCoW Prioritization Table.}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \scriptsize
+  \begin{tabularx}{\textwidth}{@{}p{1.0cm}p{1.4cm}p{4.3cm}Y@{}}
+    \toprule
+    \textbf{FR} & \textbf{Story} & \textbf{Related UML Diagrams} & \textbf{Key Classes / Methods} \\
+    \midrule
+    FR1, FR5 & US4 & Fig.~\ref{fig:class} & \texttt{Account}, \texttt{User.getEvents} \\
+    FR2 & US1 & Fig.~\ref{fig:seq}, Fig.~\ref{fig:state} (Created), Fig.~\ref{fig:class} & \texttt{EventService.createEvent}, \texttt{validate}, \texttt{EventRepository.save} \\
+    FR3, FR4 & US2, US3 & Fig.~\ref{fig:state} (Scheduled), Fig.~\ref{fig:class} & \texttt{EventService.updateEvent}, \texttt{deleteEvent} \\
+    FR6 & US1, US5 & Fig.~\ref{fig:seq} (opt), Fig.~\ref{fig:state} (Scheduled) & \texttt{ReminderScheduler.scheduleReminder}, \texttt{Reminder} \\
+    FR7 & US5 & Fig.~\ref{fig:state} (Notified), Fig.~\ref{fig:class} & \texttt{checkDueReminders}, \texttt{NotificationService.sendReminder} \\
+    FR8 & US6 & Fig.~\ref{fig:state}, Fig.~\ref{fig:class} & \texttt{Event.cancel}, \texttt{Event.complete}, \texttt{EventStatus} \\
+    FR9, FR10 & US7, US8 & Fig.~\ref{fig:class} & \texttt{shareEvent}, \texttt{Invitation}, \texttt{Admin.lockUser} \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Requirement Traceability Matrix (FR to User Stories, Diagrams, and Classes).}
+\end{table}
+
+% -----------------------------------------------------------------------------
+\section{Process Model and Planning}
+
+\subsection{Selected Process Model: Scrum}
+Our team adopted \textbf{Scrum} over the two-week project timeline (\textbf{November 28 - December 12, 2026}) for four reasons:
+\begin{itemize}
+  \item \textbf{Alignment with Objectives:} The assignment emphasizes Agile methods, User Stories, and MoSCoW prioritization, which map directly to a prioritized Product Backlog and Sprint Backlogs.
+  \item \textbf{Fit for Team and Timeline:} With 5 members and 14 days, two 1-week sprints keep deliverables small, parallelizable, and transparent without heavyweight upfront overhead.
+  \item \textbf{Continuous Consistency:} Sprint reviews allow early synchronization of class and method names across Requirements (TV1), UML (TV2), Architecture (TV3), and Code/Tests (TV4).
+  \item \textbf{Scope Control:} Delivering Must-have features (FR1-FR7) first guarantees a complete report before optional items.
+\end{itemize}
+
+\subsection{Product Backlog, Planning Poker, and Sprint Backlogs}
+Effort was estimated using \textbf{Planning Poker} on the modified Fibonacci scale (\texttt{0, 1, 2, 3, 5, 8, 13, 21}), totaling \textbf{42 Story Points} across Sprint~1 (Nov 28 - Dec 05, 24 pts: Requirements, UML, Architecture) and Sprint~2 (Dec 06 - Dec 12, 18 pts: Implementation, Inspection, QA, Retrospective, PDF).
+
+\begin{table}[H]
+  \centering
+  \scriptsize
+  \begin{tabularx}{\textwidth}{@{}p{0.8cm}Yp{2.3cm}p{1.4cm}p{0.9cm}p{1.4cm}p{1.9cm}@{}}
+    \toprule
+    \textbf{ID} & \textbf{Backlog Item} & \textbf{Linked Req} & \textbf{MoSCoW} & \textbf{Pts} & \textbf{Sprint} & \textbf{Owner} \\
+    \midrule
+    PB1 & System Description, repo setup \& Scrum plan & Scope, Process & Must & 3 & Sprint 1 & Leader \\
+    PB2 & Stakeholders, FR1-FR10, NFR1-NFR5, US1-US8 & FR1-FR10 & Must & 8 & Sprint 1 & TV1 \\
+    PB3 & UML Diagrams (Sequence, State, Class) & FR2, FR6-FR8 & Must & 8 & Sprint 1 & TV2 \\
+    PB4 & 4-Layer Architecture, Diagram \& Tech Stack & NFR1-NFR5 & Must & 5 & Sprint 1 & TV3 \\
+    PB5 & Core sample code (\texttt{src/sers/}) & FR2, FR4, FR6-8 & Must & 8 & Sprint 2 & TV4 \\
+    PB6 & Peer Code Inspection \& 2 refactorings & NFR5 & Must & 3 & Sprint 2 & TV4 + All \\
+    PB7 & Test Plan, Cases (T1-T10) \& \texttt{pytest} suite & US1, US3, US5-6 & Must & 5 & Sprint 2 & TV4 \\
+    PB8 & Retrospective \& final PDF compilation & Reflection & Must & 2 & Sprint 2 & TV3 + Leader \\
+    \midrule
+    \multicolumn{4}{r}{\textbf{Total Planned Effort}} & \textbf{42} & \textbf{2 Sprints} & \textbf{5 Members} \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Product Backlog with Planning Poker Estimates (0-21 Scale) and Sprint Allocation.}
+\end{table}
+
+\subsection{Simulated Burndown Chart}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.78\linewidth,height=0.33\textheight,keepaspectratio]{../diagrams/burndown-chart.png}
+  \caption{Simulated 14-day Scrum Burndown Chart tracking ideal vs. actual remaining Story Points (42 to 0) across Sprint~1 and Sprint~2. A minor lag during UML/code signature alignment (Days 4-6) was recovered after the Sprint~1 review.}
+  \label{fig:burndown}
+\end{figure}
+
+% -----------------------------------------------------------------------------
+\section{System Modeling}
+
+All three UML diagrams were created in Visual Paradigm and cross-checked against Section~2, Section~5, and \texttt{src/sers/}. UML diagrams use \texttt{camelCase} identifiers (e.g., \texttt{scheduleReminder}), corresponding to PEP~8 \texttt{snake\_case} names (\texttt{schedule\_reminder}) in Python. Passing the \texttt{Event} object directly into \texttt{scheduleReminder(event, minutes)} allows the scheduler to read \texttt{startTime} and call \texttt{event.schedule()} without an extra repository lookup.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth,height=0.38\textheight,keepaspectratio]{../diagrams/Sequence diagram.png}
+  \caption{Sequence Diagram for creating an event with an optional reminder (US1, FR2, FR6). Under the valid \texttt{alt} branch, \texttt{EventService} saves the \texttt{Event} and, if \texttt{remindBefore != null} (\texttt{opt} block), invokes \texttt{ReminderScheduler} to create/save the \texttt{Reminder}, call \texttt{schedule()}, and persist the updated \texttt{Event}. Invalid input returns a validation error without saving.}
+  \label{fig:seq}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.86\linewidth,height=0.36\textheight,keepaspectratio]{../diagrams/State machine diagram.png}
+  \caption{State Machine Diagram for the \texttt{Event} lifecycle (FR8, US5, US6). Valid events start in \texttt{CREATED}, enter composite state \texttt{Active} (\texttt{SCHEDULED -> NOTIFIED}) when scheduled and notified (remaining \texttt{SCHEDULED} for retry on delivery failure), end in \texttt{COMPLETED} once \texttt{now >= endTime}, or transition to \texttt{CANCELLED} via \texttt{cancel()} from \texttt{CREATED} or \texttt{Active}.}
+  \label{fig:state}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.96\linewidth,height=0.40\textheight,keepaspectratio]{../diagrams/Class diagram.png}
+  \caption{Class Diagram organized into \textbf{Domain}, \textbf{Service}, and \textbf{Repository} packages matching the 4-Layer Architecture. Ownership parameters (\texttt{userId}) enforce NFR3, and \texttt{NotificationService} persists the \texttt{NOTIFIED} state via \texttt{EventRepository} after successful delivery.}
+  \label{fig:class}
+\end{figure}
+
+% -----------------------------------------------------------------------------
+\section{Architecture Design}
+
+\subsection{Selected Architectural Pattern}
+SERS adopts the \textbf{Layered Architecture (4-Layer Pattern)}: Presentation, Business Logic (Service), Data Access, and Infrastructure \& External Services (Figure~\ref{fig:arch}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.52\linewidth,height=0.42\textheight,keepaspectratio]{../diagrams/Architecture Diagram.drawio.png}
+  \caption{High-Level 4-Layer Architecture Diagram of SERS showing external actors, layer boundaries, service orchestration, repository abstractions, and external notification channels.}
+  \label{fig:arch}
+\end{figure}
+
+\subsection{Layer Roles and Data Flow}
+\begin{table}[H]
+  \centering
+  \scriptsize
+  \begin{tabularx}{\textwidth}{@{}p{2.4cm}p{3.6cm}Yp{1.8cm}@{}}
+    \toprule
+    \textbf{Layer} & \textbf{Main Components} & \textbf{Role} & \textbf{Reqs} \\
+    \midrule
+    \textbf{1. Presentation} & Web UI, REST API Controller, Auth Middleware & Provides a $\le 3$-step form with clear errors, enforces HTTPS, verifies login sessions, and restricts admin routes. & FR1, FR5, FR10, NFR3, NFR4 \\
+    \textbf{2. Business Logic} & Account/Admin Service, \texttt{EventService}, \texttt{ReminderScheduler}, \texttt{NotificationService} & Executes validation, ownership checks, event lifecycle transitions, event sharing, due-reminder polling, and notification dispatch. & FR1-FR10, NFR1-NFR3, NFR5 \\
+    \textbf{3. Data Access} & \texttt{EventRepository}, User/Invitation Repo, \texttt{ReminderRepository} & Encapsulates persistence (\texttt{save}, \texttt{delete}, \texttt{findById}), decoupling domain logic from SQLite or mock storage. & FR2-FR5, NFR1, NFR5 \\
+    \textbf{4. Infrastructure} & Relational DB / Mock Store, \texttt{EmailChannel}, \texttt{PushChannel} & Stores event data and hashed passwords; connects to SMTP/FCM providers for delivery. & FR7, NFR2, NFR3 \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Layer Responsibilities in SERS.}
+\end{table}
+
+\textbf{Key Data Flows:}
+\begin{enumerate}
+  \item \textbf{Create Event \& Schedule Reminder (FR2, FR6, US1):} Web UI sends form data over HTTPS; API Controller verifies session and calls \texttt{EventService.createEvent()}. After \texttt{validate()}, the event is saved as \texttt{CREATED}. If \texttt{remindBefore} is set, \texttt{ReminderScheduler.scheduleReminder()} stores the reminder and updates the event to \texttt{SCHEDULED}.
+  \item \textbf{Edit, Cancel, Delete (FR3, FR4, FR8):} \texttt{EventService} verifies ownership first. Updating start time or offset reschedules the reminder; cancelling or deleting disables pending reminders.
+  \item \textbf{Automatic Reminder Delivery (FR7, US5):} \texttt{ReminderScheduler} polls \texttt{checkDueReminders()} asynchronously and invokes \texttt{NotificationService.sendReminder()}, which delivers through \texttt{EmailChannel}/\texttt{PushChannel} and marks the event \texttt{NOTIFIED}.
+\end{enumerate}
+
+\textbf{Why Layered Architecture Fits SERS:} Separating \texttt{EventService} from \texttt{EventRepository} enables mock-based unit testing ($\ge 70\%$ coverage, NFR5). Background scheduling keeps CRUD latency under 2\,s (NFR1) and alerts within $\pm 60$\,s (NFR2). Pluggable channels support future SMS/calendar extensions without altering core logic, avoiding microservice over-engineering.
+
+\textbf{Suggested Technology Stack (Optional):} React (Presentation), Python Flask + APScheduler (Business Logic \& Scheduler), HTTPS + \texttt{bcrypt} + \texttt{pytest} (Security \& Testing), SQLAlchemy + SQLite/Mock Store (Data Access), and SMTP/FCM (External Channels).
+
+% -----------------------------------------------------------------------------
+\section{Implementation and Code Quality}
+
+\subsection{Core Code Listing}
+The full implementation resides in \texttt{src/sers/} (\texttt{exceptions.py}, \texttt{models.py}, \texttt{validation.py}, \texttt{repositories.py}, \texttt{services.py}). Below is the core path ($\approx 93$ lines) demonstrating \textbf{Create Event}, \textbf{Schedule Reminder}, \textbf{Send Reminder}, and the \textbf{Event lifecycle guard} (FR2, FR6, FR7, FR8). The scheduler uses a min-heap (\texttt{heapq}) so each tick costs $O(k \log n)$ for $k$ due reminders rather than an $O(n)$ scan, and cancelled reminders are skipped lazily on pop.
+
+\begin{lstlisting}[style=pycode,caption={Core Validation, Event Creation, Scheduling, Delivery, and Lifecycle Guard (\texttt{src/sers/}).}]
+# validation.py
+def check_remind_before(minutes: object) -> List[str]:
+    if isinstance(minutes, bool) or not isinstance(minutes, int):
+        kind = "NaN" if isinstance(minutes, float) and math.isnan(minutes) else type(minutes).__name__
+        return [f"remind_before must be a whole number of minutes (got {kind})."]
+    if not 1 <= minutes <= MAX_REMIND_BEFORE_MINUTES:
+        return [f"remind_before must be between 1 and {MAX_REMIND_BEFORE_MINUTES} minutes."]
+    return []
+
+def validate_event_dto(dto: Optional[EventDTO], now: datetime) -> None:
+    if dto is None:
+        raise InvalidEventError(["Event data is required."])
+    errors: List[str] = []
+    if not isinstance(dto.title, str) or not dto.title.strip():
+        errors.append("Title must not be empty.")
+    elif len(dto.title.strip()) > MAX_TITLE_LENGTH:
+        errors.append(f"Title must be at most {MAX_TITLE_LENGTH} characters.")
+    if not isinstance(dto.start_time, datetime):
+        errors.append("Start time is required.")
+    elif _is_aware(dto.start_time) != _is_aware(now):
+        errors.append("Start time must use the same timezone convention as the system clock.")
+    elif dto.start_time <= now:
+        errors.append("Start time must be in the future.")
+    elif dto.end_time is not None and not (isinstance(dto.end_time, datetime) and dto.end_time > dto.start_time):
+        errors.append("End time must be after the start time.")
+    if errors:
+        raise InvalidEventError(errors)
+    if dto.remind_before is not None:
+        reminder_errors = check_remind_before(dto.remind_before)
+        if not reminder_errors and dto.start_time - now < timedelta(minutes=dto.remind_before):
+            reminder_errors = ["Reminder time would already be in the past."]
+        if reminder_errors:
+            raise InvalidReminderError(reminder_errors)
+
+# services.py - EventService & ReminderScheduler
+def create_event(self, user_id: str, dto: EventDTO) -> Event:
+    if not user_id or not str(user_id).strip():
+        raise ValueError("user_id must be a non-empty string.")
+    validate_event_dto(dto, self._clock())  # fail fast: nothing saved on error
+    event = Event(uuid.uuid4().hex, user_id, dto.title.strip(), dto.start_time,
+                  dto.description or "", dto.end_time, dto.location)
+    self._events.save(event)
+    if dto.remind_before is not None:
+        try:
+            self._scheduler.schedule_reminder(event, dto.remind_before)
+        except SersError:
+            self._events.delete(event.event_id)  # rollback on scheduling failure
+            raise
+    return event
+
+def check_due_reminders(self, now: Optional[datetime] = None) -> int:
+    now = now or self._clock()
+    sent, retry = 0, []
+    while self._heap and self._heap[0][0] <= now:
+        _, reminder_id = heapq.heappop(self._heap)
+        reminder = self._reminders.find_by_id(reminder_id)
+        event = self._events.find_by_id(reminder.event_id) if reminder else None
+        if reminder is None or reminder.is_sent or event is None or event.status is not EventStatus.SCHEDULED:
+            continue
+        try:
+            sent += bool(self._notifier.send_reminder(reminder, event))
+        except NotificationDeliveryError:
+            retry.append((reminder.trigger_time, reminder_id))
+    for item in retry:
+        heapq.heappush(self._heap, item)  # re-queue after loop to avoid infinite re-pop
+    return sent
+
+# models.py - Lifecycle guard
+def _transition(self, action: str, allowed: set, target: EventStatus) -> None:
+    if self.status not in allowed:
+        raise InvalidStateTransitionError(action, self.status.name, sorted(s.name for s in allowed))
+    self.status = target
+\end{lstlisting}
+
+\subsection{Peer Code Inspection Summary}
+\begin{table}[H]
+  \centering
+  \scriptsize
+  \begin{tabularx}{\textwidth}{@{}p{0.6cm}p{3.0cm}Yp{2.5cm}p{3.4cm}@{}}
+    \toprule
+    \textbf{No.} & \textbf{Location} & \textbf{Issue Identified} & \textbf{Reviewer} & \textbf{Suggested Fix} \\
+    \midrule
+    1 & \texttt{validation.py} \texttt{check\_remind\_before} & \texttt{True} passed as 1 min (\texttt{bool} subclasses \texttt{int}); NaN/inf unchecked. & Huỳnh Tấn Tiến (Leader) & Explicitly reject \texttt{bool}; accept only whole \texttt{int}. \\
+    2 & \texttt{validation.py} \texttt{validate\_event\_dto} & Naive vs. aware datetime raised raw \texttt{TypeError} deep in scheduler. & Trần Trung Nghĩa (TV1) & Detect mismatch up front and return clear error. \\
+    3 & \texttt{services.py} \texttt{create\_event} & Event saved before scheduling left orphan record on failure. & Lương Hoàng Vĩnh Tiến (TV2) & Wrap in \texttt{try/except SersError} and delete (rollback). \\
+    4 & \texttt{services.py} \texttt{check\_due\_reminders} & Popped reminder was lost if delivery failed (NFR2). & Nguyễn Anh Quân (TV3) & Re-queue failures after loop; mark notified only on success. \\
+    5 & \texttt{validation.py} \texttt{MAX\_REMIND\_BEFORE} & Magic number \texttt{10080} and in-function import hurt readability. & Huỳnh Tấn Tiến (Leader) & Extract named constant and top-level \texttt{timedelta} import. \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Peer Code Inspection Findings and Resolutions (all verified by regression tests T8-T9).}
+\end{table}
+
+\subsection{Code Smells and Refactoring}
+\begin{enumerate}
+  \item \textbf{Code Smell 1: Duplicate Logic (\texttt{Event} Lifecycle Methods).}
+  \textit{Before:} Each method (\texttt{schedule}, \texttt{mark\_notified}, \texttt{complete}, \texttt{cancel}) repeated the same \texttt{if self.status not in ...: raise InvalidStateTransitionError(...)} guard.
+  \textit{After:} Extracted a single \texttt{\_transition(action, allowed, target)} helper (Listing~1, lines 69-72). Every public transition became a concise one-liner, and error messages uniformly report allowed source states.
+  \item \textbf{Code Smell 2: Long Method and Duplicate Validation (\texttt{create\_event}, \texttt{schedule\_reminder}).}
+  \textit{Before:} \texttt{create\_event} combined title checks, date checks, reminder-range validation, and persistence in one long method, duplicating range checks with \texttt{schedule\_reminder}.
+  \textit{After:} Extracted \texttt{validate\_event\_dto()} and \texttt{check\_remind\_before()} into \texttt{validation.py}, shared by both callers and reusable by \texttt{update\_event} (US2). \texttt{create\_event} was reduced to 14 readable lines.
+\end{enumerate}
+
+% -----------------------------------------------------------------------------
+\section{Software Testing and Quality Assurance}
+
+\subsection{Test Plan}
+\begin{itemize}
+  \item \textbf{Selected Scope:} US1 Create Event (FR2, FR6), US5 Receive Reminder (FR7), US3/US6 Delete and Cancel with ownership verification (FR4, FR8, NFR3).
+  \item \textbf{Objective:} Verify acceptance criteria, confirm invalid inputs are rejected without persisting data, and guarantee reminders fire once on time and never for cancelled or deleted events.
+  \item \textbf{Test Levels:} Unit (validators, \texttt{Event} state machine, \texttt{Reminder}), Integration (\texttt{EventService} + \texttt{ReminderScheduler} + \texttt{NotificationService} + repositories), and System-style end-to-end scenario (create, advance clock, deliver).
+  \item \textbf{Test Methods:} Black-box (equivalence partitioning and boundary values on title, start time, \texttt{remind\_before}) and White-box (tombstone skipping, delivery retry, channel fallback, rollback branches).
+  \item \textbf{Environment \& Exit Criteria:} \texttt{pytest} with injected fake clock, fake channels, and in-memory stores (no \texttt{sleep} or network); 100\% tests passing and $\ge 70\%$ service-layer coverage (NFR5).
+\end{itemize}
+
+\subsection{Test Cases and Automation Evidence}
+\begin{table}[H]
+  \centering
+  \scriptsize
+  \begin{tabularx}{\textwidth}{@{}p{0.6cm}p{3.0cm}p{3.4cm}Yp{1.9cm}@{}}
+    \toprule
+    \textbf{ID} & \textbf{Description} & \textbf{Input} & \textbf{Expected Output} & \textbf{Test Type} \\
+    \midrule
+    \textbf{T1} & Create valid event (US1) & Title="Team meeting", start=now+2h & Event saved with status \texttt{CREATED} & Black-box \\
+    \textbf{T2} & Missing title (US1) & Title="   ", valid start & \texttt{InvalidEventError}; nothing saved & Black-box \\
+    \textbf{T3} & Reminder delivery (US5) & Start=10:00, offset=10, Now=09:50 & 1 alert sent; \texttt{NOTIFIED}; no duplicate & System \\
+    \textbf{T4} & Past start time (US1) & start = now - 1 min & \texttt{InvalidEventError} ("in the future") & Black-box \\
+    \textbf{T5} & Event with reminder (FR6) & Valid event, \texttt{remind\_before}=10 & Status \texttt{SCHEDULED}; 1 pending reminder & Integration \\
+    \textbf{T6} & Cancelled event (US5, US6) & Create -> \texttt{cancel\_event} -> Now=start & 0 alerts; status \texttt{CANCELLED} & Integration \\
+    \textbf{T7} & Unauthorized delete (NFR3) & \texttt{delete\_event(\allowbreak "intruder", id)} & \texttt{OwnershipError}; event preserved & Security \\
+    \textbf{T8} & Invalid offsets (FR6) & 0, -5, 10081, 1.5, NaN, inf, "10", True & \texttt{InvalidReminderError}; event rolled back & Black-box \\
+    \textbf{T9} & Delivery failure retry (NFR2) & Channel returns False, then True & Stays \texttt{SCHEDULED}; sent on next tick & White-box \\
+    \textbf{T10} & Illegal transition (FR8) & Call \texttt{cancel()} twice & \texttt{InvalidStateTransitionError} & White-box \\
+    \bottomrule
+  \end{tabularx}
+  \caption{QA Test Cases (T1-T10) mapped directly to \texttt{pytest} functions (\texttt{test\_t1\_...} to \texttt{test\_t10\_...}).}
+\end{table}
+
+\textbf{Automation Evidence:} Running \texttt{pytest --cov=src/sers} across \texttt{tests/test\_create\_event.py}, \texttt{tests/test\_reminders.py}, and \texttt{tests/test\_models.py} produces \textbf{40 passed in 0.12s} with \textbf{99\% total coverage} (\texttt{exceptions.py}: 100\%, \texttt{models.py}: 100\%, \texttt{repositories.py}: 100\%, \texttt{validation.py}: 98\%, \texttt{services.py}: 97\%), exceeding the 70\% NFR5 target.
+
+% -----------------------------------------------------------------------------
+\section{Reflection and Retrospective}
+
+\subsection{Sprint Retrospective (Start / Stop / Continue)}
+At the end of Sprint~2, all five members held a short retrospective meeting using the \textbf{Start / Stop / Continue} framework:
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}p{2.0cm}Y@{}}
+    \toprule
+    \textbf{Category} & \textbf{Team Reflection (Scrum Process)} \\
+    \midrule
+    \textbf{Start} &
+      (1) Hold short 10-minute stand-ups twice a week to catch blockers early.
+      (2) Apply a simple Definition of Done (DoD) checklist verifying consistent class and method names across User Stories, UML, architecture, code, and tests before closing items.
+      (3) Update the Burndown Chart immediately after each task instead of at sprint end. \\
+    \textbf{Stop} &
+      (1) Stop rushing Planning Poker estimates; UML modeling and refactoring required more time than initially guessed.
+      (2) Stop working in isolation until late in the sprint, which caused extra sync work between Google Drive and GitHub.
+      (3) Stop delaying peer reviews on draft diagrams and code samples. \\
+    \textbf{Continue} &
+      (1) Continue using MoSCoW prioritization to finish Must-have items (FR1-FR7) before optional ones (FR9-FR10).
+      (2) Continue maintaining a shared GitHub repository and single naming standard (\texttt{EventService}, \texttt{ReminderScheduler}, \texttt{EventRepository}).
+      (3) Continue peer code inspections and automated \texttt{pytest} coverage checks to catch edge cases early. \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Team Sprint Retrospective Summary.}
+\end{table}
+
+\subsection{Overall Lessons Learned}
+Building SERS with Scrum demonstrated that effective software engineering depends equally on disciplined process and technical design. Decomposing work into a Product Backlog and two Sprint Backlogs with Planning Poker showed how effort estimation improves through short feedback loops, especially for coupled artifacts such as UML diagrams, sample code, and QA tests. MoSCoW prioritization kept scope focused on core event and reminder features instead of out-of-scope additions. Most importantly, end-to-end traceability and peer code inspection helped us keep class signatures synchronized and catch validation edge cases and code smells far faster than working individually.
+
+\subsection{Personal Reflections}
+\footnotesize
+\begin{itemize}
+  \item \textbf{Huỳnh Tấn Tiến (2413468, Leader):} Coordinating five members across two sprints highlighted how clear ownership, unified naming conventions, and early synchronization between GitHub and Google Drive keep a multi-author engineering report cohesive.
+  \item \textbf{Trần Trung Nghĩa (2412278, TV1):} Writing stakeholders, requirements, user stories, and the traceability matrix showed how concrete acceptance criteria guide downstream UML design and QA testing.
+  \item \textbf{Lương Hoàng Vĩnh Tiến (2413477, TV2):} Modeling the Sequence, State Machine, and Class diagrams and aligning every method signature with the requirements and Python code taught me how iterative reviews prevent design drift.
+  \item \textbf{Nguyễn Anh Quân (2412900, TV3):} Designing the 4-layer architecture taught me to pick a right-sized pattern rather than over-engineering, and facilitating the retrospective turned workflow friction into actionable improvements.
+  \item \textbf{Huỳnh Hoàng Anh (2410078, TV4):} Implementing the sample service layer, resolving peer-inspection findings, and writing the 40-test \texttt{pytest} suite deepened my understanding of clean refactoring, defensive validation, and automated coverage.
+\end{itemize}
+\normalsize
+
+\end{document}
